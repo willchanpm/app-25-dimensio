@@ -11,10 +11,10 @@ export async function POST(request: Request) {
         "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "gpt-4",
+        model: process.env.OPENAI_MODEL || "gpt-5.4-mini",
         messages,
-        temperature: 0,
-        max_tokens: 150
+
+        max_completion_tokens: 500
       })
     });
 
